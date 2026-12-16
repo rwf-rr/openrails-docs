@@ -99,4 +99,5 @@ Junction nodes have 3 or more pins. End nodes have a single pin.
 
 to-be-added
 
-<span style="color:grey">last updated: 2026-12-16</span>
+---
+_last updated: 2026-12-16_
