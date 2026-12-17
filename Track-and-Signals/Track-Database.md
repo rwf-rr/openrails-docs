@@ -1,4 +1,4 @@
-# Track Database - .tdb file
+# Track Database - .tdb File
 
 The <route>.tdb file identifies all the track pieces used by a route.
 It references track shapes and track sections in the [tsection.dat](TSection-Dat.md) file.
@@ -34,7 +34,11 @@ TrackDB (
 )
 ```
 
-## Track Vector Nodes
+## Track Nodes
+
+The track node list is contiguous (ie. no unused indices).
+
+### Track Vector Nodes
 
 ```text
 TrackNode ( <index>
@@ -44,8 +48,8 @@ TrackNode ( <index>
             <next-section> ...
         )
         TrItemRefs ( <num-item-refs TrItemRef ( <tr-item-index> ) <next-ref> ... )
-        TrPins ( <num-in-pins> <num-out-pins> TrPin ( <> <> ) <next-pin> ... )
     )
+    TrPins ( <num-in-pins> <num-out-pins> TrPin ( <tr-node-index> <side-of-node> ) <next-pin> ... )
 )
 ```
 
@@ -60,7 +64,7 @@ TrackNode ( <index>
 
 Note: X and Z refer to West->East and South->North respectively, Y represents elevation.
 
-## Track Junction Nodes
+### Track Junction Nodes
 
 ```text
 TrackNode ( <index>
@@ -76,24 +80,50 @@ TrackNode ( <index>
 
 The track geometry is defined by the track sections that the referenced track shape refers to.
 
-## Track End Node
+### Track End Node
 
 ```text
 TrackNode ( <index>
     TrEndNode ( <not-used> )
     UiD ( <wx> <wz> <wid> <not-used> <tx> <tz> <x> <y> <z> <ax> <ay> <az> )
     TrPins ( <num-in-pins> <num-out-pins> TrPin ( <tr-node-index> <side-of-node> ) )
+)
 ```
 End nodes only have one pin. It seems that it always is the in-pin.
 
-## TrPin - Track Node Links
+### TrPin - Track Node Links
 
 A TrPin joins two track nodes. Vector nodes have two pins (one on each side).
 Junction nodes have 3 or more pins. End nodes have a single pin.
 
+```text
+TrPins ( <num-in-pins> <num-out-pins> 
+    TrPin ( <tr-node-index> <side-of-node> ) 
+    ...
+)
+```
+
 * __tr-node-index__: reference to the track node that is adjacent.
-* __<side-of-node__: the side of the adjacent node the connection is made. Also called _direction_.
-  0 is the incoming side, 1 the outgoing side.
+* __side-of-node__: the side of the adjacent node the connection is to. Also called _direction_.
+  0 is the incoming side, 1 the outgoing side of the adjacent node.
+
+## Track Items
+
+The TrItemTable list is contiguous (ie. it has no unused indices). 
+It contains any of the following tokens.
+
+### Signal Item
+
+```text
+SignalItem (
+    TrItemId ( 63 )
+    TrItemSData ( 94.1494 00000002 )
+    TrItemRData ( 494.819 933.385 -198.692 -12578 14766 )
+    TrSignalType ( 00000001 1 1.18666 BNSF3Light )
+    TrSignalDirs ( 1 TrSignalDir ( 446 1 1 0 ) )     # optional
+)
+```
+
 
 ## Example
 
